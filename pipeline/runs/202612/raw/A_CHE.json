@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 3744,
+ "stop_reason": "end_turn",
+ "session_id": "2202621d-0b0e-4cc3-9c7c-ab669e48279a",
+ "total_cost_usd": 0.0005563,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1143,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 655,
+  "output_tokens_details": {
+   "thinking_tokens": 445
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1143,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 655,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1143,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1143
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 655,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1143,
+   "webSearchRequests": 0,
+   "costUSD": 0.0005563,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 445,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1143,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Switzerland's imports in Oct 2026 were US$45.4M, down -12.2% from the same month last year and -1.6% from the previous month, against a usual change of 2.8% for this calendar month. The YOY_DROP alert reflects the -12.2% year-on-year decline, and actual imports came in -14.5% below the forecast of US$53.1M (range US$43.7M to US$62.2M), so the drop is worth attention. Next, check the unit value of US$12.65 per kg, which changed -0.7% year on year, and the 3-month change of -5.2% against the same 3 months last year to see whether the decline is persistent.",
+ "ttft_ms": 4571,
+ "type": "result",
+ "duration_ms": 5236,
+ "uuid": "bb904e3d-7d23-48ce-b39b-c6e1335b69cc",
+ "ttft_stream_ms": 2748,
+ "time_to_request_ms": 1490,
+ "first_content_frame_ms": 2748,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2027-01-19T09:54:53.430Z"
+}

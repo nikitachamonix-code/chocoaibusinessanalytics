@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.DS_Store
+.env
+.claude/
+*.log
+pipeline/runs/cron_selftest.log
+slides/build/deck_render.pdf
+# kept on the authors' computers, not published (build scaffolding and debugging leftovers)
+slides/build/
+pipeline/cron_selftest.sh
+pipeline/runs/202612_run1_guardbug/
+pipeline/runs/cost_log_run1_old_format.csv

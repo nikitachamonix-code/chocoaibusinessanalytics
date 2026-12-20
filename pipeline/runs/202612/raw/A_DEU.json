@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 4741,
+ "stop_reason": "end_turn",
+ "session_id": "cc0cdba3-996a-4b20-b577-64784274211e",
+ "total_cost_usd": 0.0007168000000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1141,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 501,
+  "output_tokens_details": {
+   "thinking_tokens": 264
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1141,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 501,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1141,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1141
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1541,
+   "outputTokens": 669,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1141,
+   "webSearchRequests": 0,
+   "costUSD": 0.0007168000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 412,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1141,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Germany's imports in Sep 2026 were US$418.4M, down -10.8% from the same month last year, and up 13.6% from the previous month against a usual change of 10.8% for this calendar month, a seasonal surprise of 2.9 percentage points. The YOY_DROP alert matters because the 3-month change versus the same period last year is -12.3% and unit value fell -13.7% to US$8.46 per kg, so the decline is not limited to one month. Next, check the actual result against the forecast of US$467.6M (range US$401.8M to US$551.5M), which came in at -10.5%, and review the data for the market, which ranks 7 of 53 screened markets and is 1 month behind the most recent reporter.",
+ "ttft_ms": 3466,
+ "type": "result",
+ "duration_ms": 4309,
+ "uuid": "bcf08c6f-d111-451d-9d30-73f56e562dda",
+ "ttft_stream_ms": 2342,
+ "time_to_request_ms": 1092,
+ "first_content_frame_ms": 2342,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2027-01-19T09:54:53.430Z"
+}

@@ -1,0 +1,50 @@
+{
+  "n_reporters": 140,
+  "n_core": 88,
+  "n_final": 81,
+  "origin": 202608,
+  "last_months": [
+    {
+      "period": 202607,
+      "n_reporters": 66,
+      "n_core_reported": 63,
+      "share_of_core": 0.716
+    },
+    {
+      "period": 202608,
+      "n_reporters": 64,
+      "n_core_reported": 61,
+      "share_of_core": 0.693
+    },
+    {
+      "period": 202609,
+      "n_reporters": 48,
+      "n_core_reported": 48,
+      "share_of_core": 0.545
+    },
+    {
+      "period": 202610,
+      "n_reporters": 23,
+      "n_core_reported": 23,
+      "share_of_core": 0.261
+    },
+    {
+      "period": 202611,
+      "n_reporters": 0,
+      "n_core_reported": 0,
+      "share_of_core": 0.0
+    }
+  ],
+  "last_data": 202610,
+  "cells_to_origin": 5508,
+  "missing_raw": 136,
+  "interpolated": 4,
+  "still_missing": 132,
+  "trailing_gap_cells": 116,
+  "outliers": 13,
+  "pull_min": "2026-12-20T14:42:54.189668+00:00",
+  "pull_max": "2026-12-20T14:51:06.621473+00:00",
+  "zero_values": 0,
+  "zero_weight_set_missing": 76,
+  "value_without_weight": 155
+}

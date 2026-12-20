@@ -1,0 +1,12 @@
+# Core packages for the pipeline, the analysis scripts and the notebooks
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+requests
+tabulate
+# Only needed to re-execute the notebooks (reading them on GitHub needs nothing):
+# nbformat
+# nbclient
+# ipykernel

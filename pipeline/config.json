@@ -1,0 +1,74 @@
+{
+  "run_month": null,
+  "markets": {
+    "source": "data/processed/decision_before_after.csv",
+    "waves": [
+      "Wave 1",
+      "Wave 2"
+    ],
+    "override": []
+  },
+  "refresh": {
+    "months": 16,
+    "last_period": 202611,
+    "max_periods_per_call": 12
+  },
+  "alerts": {
+    "YOY_DROP": -0.1,
+    "YOY_SURGE": 0.2,
+    "SEASONAL_SURPRISE_POINTS": 15,
+    "FORECAST_MISS_MULT_OF_WAPE": 2,
+    "STALE_MONTHS_BEHIND": 2,
+    "REVISION_PCT": 0.05
+  },
+  "llm": {
+    "backend": "claude-cli",
+    "cheap_model": "claude-haiku-5-5",
+    "strong_model": "claude-sonnet-5-5",
+    "variants": [
+      "A_per_market_haiku_plus_sonnet_summary",
+      "B_single_sonnet_call"
+    ],
+    "choose_rule": "cheapest variant whose guard pass rate is within 5 points of the best",
+    "timeout_s": 300
+  },
+  "prices_per_mtok": {
+    "_source": "https://platform.claude.com/docs/en/about-claude/pricing , read 2026-12-20; Haiku 5.5 prices are for prompts up to 100,000 tokens",
+    "claude-haiku-5-5": {
+      "input": 0.1,
+      "output": 0.5,
+      "cache_write_5m": 0.125,
+      "cache_write_1h": 0.2,
+      "cache_read": 0.01
+    },
+    "claude-sonnet-5-5": {
+      "input": 2.0,
+      "output": 10.0,
+      "cache_write_5m": 2.5,
+      "cache_write_1h": 4.0,
+      "cache_read": 0.1
+    },
+    "claude-opus-5-5": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_write_5m": 5.0,
+      "cache_write_1h": 8.0,
+      "cache_read": 0.2
+    }
+  },
+  "news": {
+    "enabled": true,
+    "model": "claude-haiku-5-5",
+    "days": 90,
+    "timeout_s": 600,
+    "max_budget_usd_per_market": 0.6,
+    "note": "web search is billed by Anthropic at $10 per 1,000 searches on top of tokens (pricing page, read 2026-12-20); check run_log/news.json for the CLI-reported cost"
+  },
+  "scheduler": {
+    "mechanism": "macOS LaunchAgent (pipeline/install_launchd.sh)",
+    "schedule": "07:00 on the 5th of each month",
+    "enabled": false,
+    "why_not_cron": "tested 2026-12-20: claude -p reports 'Not logged in' under cron, works under a LaunchAgent",
+    "install": "sh pipeline/install_launchd.sh --enable"
+  }
+}

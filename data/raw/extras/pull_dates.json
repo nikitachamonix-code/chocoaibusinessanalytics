@@ -1,0 +1,52 @@
+{
+  "gdp_usd": {
+    "source": "World Bank NY.GDP.MKTP.CD",
+    "rows": 2005,
+    "pulled": "2026-12-20"
+  },
+  "gdp_pc_usd": {
+    "source": "World Bank NY.GDP.PCAP.CD",
+    "rows": 2005,
+    "pulled": "2026-12-20"
+  },
+  "population": {
+    "source": "World Bank SP.POP.TOTL",
+    "rows": 2088,
+    "pulled": "2026-12-20"
+  },
+  "inflation_pct": {
+    "source": "World Bank FP.CPI.TOTL.ZG",
+    "rows": 1778,
+    "pulled": "2026-12-20"
+  },
+  "gdp_growth_pct": {
+    "source": "World Bank NY.GDP.MKTP.KD.ZG",
+    "rows": 2004,
+    "pulled": "2026-12-20"
+  },
+  "imports_pct_gdp": {
+    "source": "World Bank NE.IMP.GNFS.ZS",
+    "rows": 1764,
+    "pulled": "2026-12-20"
+  },
+  "fx_lcu_per_usd": {
+    "source": "World Bank PA.NUS.FCRF",
+    "rows": 1646,
+    "pulled": "2026-12-20"
+  },
+  "logistics_index": {
+    "source": "World Bank LP.LPI.OVRL.XQ",
+    "rows": 385,
+    "pulled": "2026-12-20"
+  },
+  "mean_tariff_pct": {
+    "source": "World Bank TM.TAX.MRCH.SM.AR.ZS",
+    "rows": 733,
+    "pulled": "2026-12-20"
+  },
+  "cocoa_price": {
+    "source": "FRED PCOCOUSDM",
+    "rows": 419,
+    "pulled": "2026-12-20"
+  }
+}

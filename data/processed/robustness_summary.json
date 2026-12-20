@@ -1,0 +1,19 @@
+{
+  "rank_corr_vs_base": {
+    "equal": 0.958,
+    "size_heavy": 0.981,
+    "growth_heavy": 0.906,
+    "risk_averse": 0.953,
+    "headroom_heavy": 0.926
+  },
+  "n_draws": 5000,
+  "seed": 42,
+  "weights": {
+    "size": 0.3,
+    "growth": 0.2,
+    "headroom": 0.15,
+    "predictability": 0.15,
+    "purchasing_power": 0.1,
+    "macro_risk": 0.1
+  }
+}

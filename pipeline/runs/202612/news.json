@@ -1,0 +1,309 @@
+{
+ "window": {
+  "since": "2026-09-21",
+  "until": "2026-12-20"
+ },
+ "results": {
+  "USA": {
+   "country": "USA",
+   "events": [
+    {
+     "date": "2026-10-13",
+     "headline": "Use of Salt Substitutes To Reduce the Sodium Content in Standardized Foods (Federal Register, Vol. 91, No. 196)",
+     "source_url": "https://govinfo.gov/content/pkg/FR-2026-10-13/html/2026-20848.htm",
+     "what_changed": "FDA's October 13, 2026 final rule amends standards of identity covering parts 130 through 169, and eCFR lists a 21 CFR 163.123 (sweet chocolate) amendment at 91 FR 65069 on that date, though the specific text change to sweet chocolate was not confirmed.",
+     "why_it_matters": "If the amendment touches the sweet chocolate standard, importers of chocolate products may need to check that their formulations and labels still meet the revised federal standard of identity.",
+     "risk": "low"
+    }
+   ],
+   "nothing_found": false,
+   "searches": [
+    "US chocolate cocoa import tariff news 2026",
+    "cocoa prices United States imports trade policy December 2026",
+    "FDA food labeling rule chocolate sweetener tax US 2026",
+    "sweet chocolate standard of identity 21 CFR 163.123 amendment October 2026 Federal Register"
+   ]
+  },
+  "GBR": {
+   "country": "United Kingdom",
+   "events": [
+    {
+     "date": "unknown",
+     "headline": "UK removes tariffs on 101 food products from November 26 as living costs remain high",
+     "source_url": "https://business-news-today.com/uk-removes-tariffs-on-101-food-products-from-november-26-as-living-costs-remain-high/",
+     "what_changed": "Unilateral UK import duty suspensions on more than 100 food, drink and fuel products take effect from 26 November 2026, with chocolate reported among the affected goods.",
+     "why_it_matters": "Lower or zero duty on chocolate lines could cut landed costs for imported chocolate and cocoa-containing preparations, but the cuts are reported as temporary and the chocolate-specific rate is not verified here.",
+     "risk": "medium"
+    },
+    {
+     "date": "unknown",
+     "headline": "Removing import tariffs on more than 100 products",
+     "source_url": "https://taxscape.deloitte.com/uk-budget/budget-2026/measures-budget-2026/removing-import-tariffs-on-more-than-100-products.aspx",
+     "what_changed": "The UK Budget 2026 measures include removing import tariffs on more than 100 products, which the same package covers.",
+     "why_it_matters": "If confirmed for HS 1806 lines, this is a tariff reduction an importer should check against the current Trade Tariff, since the search results did not show the product-level rates.",
+     "risk": "medium"
+    }
+   ],
+   "nothing_found": false,
+   "searches": [
+    "UK chocolate cocoa import tariff duty change 2026",
+    "UK food labelling sugar tax HFSS cocoa chocolate news December 2026",
+    "cocoa prices UK chocolate imports pound sterling port disruption November 2026"
+   ]
+  },
+  "DNK": {
+   "country": "Denmark",
+   "events": [
+    {
+     "date": "unknown",
+     "headline": "eudr for food manufacturers",
+     "source_url": "https://www.fabrico.io/tr/blog/eudr-for-food-manufacturers/",
+     "what_changed": "Search snippets say the EU Deforestation Regulation applies from 30 December 2026 to large and medium operators and traders, with micro and small operators getting until 30 June 2027, and products placed on the EU market before the deadline are exempt; I could not confirm the publication date or which source carries this exact wording, since the Nasdaq article on the delay failed to load.",
+     "why_it_matters": "Chocolate and cocoa-containing imports into Denmark arriving after the deadline will need deforestation due-diligence evidence, which could add cost, delay customs clearance and tighten supplier documentation.",
+     "risk": "high"
+    }
+   ],
+   "nothing_found": false,
+   "searches": [
+    "Denmark chocolate cocoa import tariff duty news 2026",
+    "EU cocoa chocolate trade agreement or tariff change December 2026",
+    "Denmark food labelling sugar tax sweetener regulation chocolate 2026"
+   ]
+  },
+  "CAN": {
+   "country": "Canada",
+   "events": [
+    {
+     "date": "2026-11-25",
+     "headline": "ottawa imposing import limits tariffs on some canned vegetables",
+     "source_url": "https://www.bnnbloomberg.ca/tariffs/2026/11/25/ottawa-imposing-import-limits-tariffs-on-some-canned-vegetables/",
+     "what_changed": "Ottawa announced a tariff-rate quota on some canned vegetables, with a 50% tariff on imports above the quota, effective Dec. 1, 2026 to June 17, 2029, after a CITT injury finding; this is not an HS 1806 measure.",
+     "why_it_matters": "It shows Canada is using quota-and-tariff tools on food imports after a CITT injury finding, so a chocolate importer should check whether similar safeguard actions could extend to confectionery inputs.",
+     "risk": "low"
+    },
+    {
+     "date": "unknown",
+     "headline": "Chapter 18 : T2026-3\u2014Cocoa and cocoa preparations",
+     "source_url": "https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/html/03/ch18-eng.html",
+     "what_changed": "The CBSA Chapter 18 schedule includes a December 2026 revision that changes some lines, including cocoa powder containing 90% or more by weight of sugar, at a 6% rate, according to search snippets.",
+     "why_it_matters": "A chocolate importer must check the revised Chapter 18 rates, since the December revision may change the duty on sugar-containing cocoa preparations.",
+     "risk": "medium"
+    }
+   ],
+   "nothing_found": false,
+   "searches": [
+    "Canada chocolate cocoa import tariff duty news 2026",
+    "Canada food labelling sugar tax sweetener regulation change December 2026",
+    "Canada trade agreement dispute tariffs food imports October November 2026"
+   ]
+  },
+  "AUS": {
+   "country": "Australia",
+   "events": [
+    {
+     "date": "2026-10-31",
+     "headline": "High cocoa prices could make for a scarier Halloween (ANZ newsroom, October 2026; headline taken from the page URL, exact title not confirmed)",
+     "source_url": "https://www.anz.com.au/newsroom/media/2026/october/high-cocoa-prices-could-make-for-a-scarier-halloween/",
+     "what_changed": "ANZ reports cocoa prices have roughly doubled since February 2026 to about $8,300 a tonne, with sugar up about 45% over the same period, and expects these costs to pass through to Australian confectionery prices.",
+     "why_it_matters": "Higher cocoa and sugar input costs will squeeze landed costs and pricing for imported chocolate and cocoa preparations.",
+     "risk": "high"
+    },
+    {
+     "date": "2026-11-02",
+     "headline": "Australia scrapped a sugar labeling proposal. What does that mean for baby food?",
+     "source_url": "https://www.news-medical.net/news/20261102/Australia-scrapped-a-sugar-labeling-proposal-What-does-that-mean-for-baby-food.aspx",
+     "what_changed": "Commentary reports that FSANZ's added-sugars labelling proposal (P1058) was dropped, leaving gaps for sugary products marketed to young children.",
+     "why_it_matters": "No new added-sugar labelling obligation applies to chocolate products for now, but a later sugar-related labelling push remains possible.",
+     "risk": "low"
+    }
+   ],
+   "nothing_found": false,
+   "searches": [
+    "Australia chocolate import tariff duty news 2026",
+    "Australia food standards labelling sugar tax cocoa confectionery news December 2026",
+    "Australian dollar cocoa prices chocolate demand October November 2026"
+   ]
+  },
+  "ITA": {
+   "country": "Italy",
+   "events": [
+    {
+     "date": "2026-12-14",
+     "headline": "December 14, 2026",
+     "source_url": "https://bdnews24.com/world/lwf4q4plmd",
+     "what_changed": "A Reuters report (republished by bdnews24) says the EU Deforestation Regulation applies from 30 December 2026, with EU cocoa buyers required to map and trace supply chains and ICE accepting only EUDR-compliant stocks at its EU depots from next year.",
+     "why_it_matters": "Chocolate importers into Italy will need EUDR due-diligence documentation for cocoa inputs from 30 December 2026, and compliant cocoa may be scarce and carry a price premium early on.",
+     "risk": "high"
+    }
+   ],
+   "nothing_found": false,
+   "searches": [
+    "Italy chocolate cocoa import tariffs duties news 2026",
+    "EU cocoa chocolate import rules labelling food safety December 2026",
+    "Italy sugar tax sweets chocolate consumer demand 2026",
+    "EUDR deforestation regulation cocoa application 30 December 2026 news"
+   ]
+  },
+  "DEU": {
+   "country": "Germany",
+   "events": [
+    {
+     "date": "2026-10-15",
+     "headline": "Germany approves draft sugar tax on soft drinks \u2013 what this means for manufacturers",
+     "source_url": "https://www.foodnavigator.com/Article/2026/10/15/what-germanys-proposed-sugar-tax-means-for-drinks-brands/",
+     "what_changed": "The German government approved a draft sugar tax covering sugary soft drinks, with reported rates of \u20ac0.26 and \u20ac0.32 per litre and a July 2027 start.",
+     "why_it_matters": "The tax targets drinks rather than chocolate or cocoa preparations, so direct exposure for HS 1806 imports appears limited, though sugar-tax policy could still shape German confectionery demand.",
+     "risk": "low"
+    },
+    {
+     "date": "unknown",
+     "headline": "Sugar tax: introduction now expected from 1 January 2028",
+     "source_url": "https://www.ebnerstolz.de/en/what-we-offer/services/tax-advice/customs-law/sugar-tax-expected-2028-116015.html",
+     "what_changed": "The planned German sugar tax start date moved from 1 July 2027 to 1 January 2028, and the legislation is not yet completed; the tiered rates were also reported as changed to three bands.",
+     "why_it_matters": "The delay gives importers more time, and the tax scope reported so far covers sugary drinks rather than chocolate, so chocolate imports are not directly affected.",
+     "risk": "low"
+    },
+    {
+     "date": "unknown",
+     "headline": "Cocoa Climbs As EU Rules Put Traceable Supply In Focus",
+     "source_url": "https://finimize.com/content/cocoa-climbs-as-eu-rules-put-traceable-supply-in-focus",
+     "what_changed": "The article says the EU deforestation regulation (EUDR) takes effect at the end of December, requiring cocoa sold in Europe to be traceable and deforestation-free, and buyers are reportedly securing compliant beans before the deadline; the page shows no publication date or year.",
+     "why_it_matters": "Cocoa and chocolate imports into Germany will need EUDR traceability and due-diligence documentation around the late-December deadline, which could tighten compliant supply and raise costs.",
+     "risk": "high"
+    }
+   ],
+   "nothing_found": false,
+   "searches": [
+    "Germany chocolate import tariff cocoa EU duty change",
+    "EU cocoa chocolate regulation labelling food safety news December 2026",
+    "Germany sugar tax Zuckersteuer 2026 chocolate confectionery"
+   ]
+  },
+  "CHE": {
+   "country": "Switzerland",
+   "events": [],
+   "nothing_found": true,
+   "searches": [
+    "Switzerland chocolate import tariff cocoa duty news",
+    "Switzerland food safety labelling sugar tax sweetener rules 2026",
+    "Swiss franc euro exchange rate cocoa chocolate market December 2026",
+    "Swiss chocolate cocoa news October November December 2026"
+   ]
+  }
+ },
+ "dropped": [],
+ "calls": [
+  {
+   "tag": "N_USA",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 82055,
+   "output_tokens": 6207,
+   "web_searches": 4,
+   "web_fetches": 0,
+   "server_web_search_requests": 0,
+   "cost_usd": 0.05100981000000001,
+   "duration_s": 25.0,
+   "urls_received": 66,
+   "events_returned": 1,
+   "events_kept": 1
+  },
+  {
+   "tag": "N_GBR",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 54682,
+   "output_tokens": 4675,
+   "web_searches": 3,
+   "web_fetches": 0,
+   "server_web_search_requests": 0,
+   "cost_usd": 0.03817163,
+   "duration_s": 19.7,
+   "urls_received": 54,
+   "events_returned": 2,
+   "events_kept": 2
+  },
+  {
+   "tag": "N_DNK",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 64257,
+   "output_tokens": 6268,
+   "web_searches": 3,
+   "web_fetches": 1,
+   "server_web_search_requests": 0,
+   "cost_usd": 0.03922439,
+   "duration_s": 57.5,
+   "urls_received": 51,
+   "events_returned": 1,
+   "events_kept": 1
+  },
+  {
+   "tag": "N_CAN",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 56629,
+   "output_tokens": 5107,
+   "web_searches": 3,
+   "web_fetches": 0,
+   "server_web_search_requests": 0,
+   "cost_usd": 0.038553989999999996,
+   "duration_s": 19.3,
+   "urls_received": 46,
+   "events_returned": 2,
+   "events_kept": 2
+  },
+  {
+   "tag": "N_AUS",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 53807,
+   "output_tokens": 4872,
+   "web_searches": 3,
+   "web_fetches": 0,
+   "server_web_search_requests": 0,
+   "cost_usd": 0.038167000000000006,
+   "duration_s": 20.9,
+   "urls_received": 48,
+   "events_returned": 2,
+   "events_kept": 2
+  },
+  {
+   "tag": "N_ITA",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 98468,
+   "output_tokens": 7857,
+   "web_searches": 4,
+   "web_fetches": 1,
+   "server_web_search_requests": 0,
+   "cost_usd": 0.05275701,
+   "duration_s": 36.1,
+   "urls_received": 70,
+   "events_returned": 1,
+   "events_kept": 1
+  },
+  {
+   "tag": "N_DEU",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 65512,
+   "output_tokens": 6962,
+   "web_searches": 3,
+   "web_fetches": 1,
+   "server_web_search_requests": 0,
+   "cost_usd": 0.03976425000000001,
+   "duration_s": 29.6,
+   "urls_received": 47,
+   "events_returned": 3,
+   "events_kept": 3
+  },
+  {
+   "tag": "N_CHE",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 80212,
+   "output_tokens": 6841,
+   "web_searches": 4,
+   "web_fetches": 0,
+   "server_web_search_requests": 0,
+   "cost_usd": 0.05129995,
+   "duration_s": 25.3,
+   "urls_received": 60,
+   "events_returned": 0,
+   "events_kept": 0
+  }
+ ]
+}

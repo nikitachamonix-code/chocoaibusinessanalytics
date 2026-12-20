@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 5475,
+ "stop_reason": "end_turn",
+ "session_id": "15102c08-1773-4c5c-8d38-f5f1e23fb29d",
+ "total_cost_usd": 0.0007911000000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1142,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 690,
+  "output_tokens_details": {
+   "thinking_tokens": 477
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1142,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 690,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1142,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1142
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1542,
+   "outputTokens": 817,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1142,
+   "webSearchRequests": 0,
+   "costUSD": 0.0007911000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 585,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1142,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Canada's imports in Sep 2026 were US$173.8M, down -11.8% from the same month last year and -5.8% from the previous month, compared with a usual change of -3.9% for this calendar month. The YOY_DROP alert reflects the -11.8% year-on-year decline, and the actual figure was -16.2% against the forecast of US$207.5M (range US$178.3M to US$244.8M), so the drop is worth reviewing. Next, check whether the unit value of US$8.64 per kg, up 30.2% year on year, explains the change in imports, and confirm the figures against the most recent reporter, since this data is 1 month behind.",
+ "ttft_ms": 4466,
+ "type": "result",
+ "duration_ms": 5300,
+ "uuid": "9377903d-7f2d-42f7-b610-b91fa9d98fb0",
+ "ttft_stream_ms": 2322,
+ "time_to_request_ms": 1070,
+ "first_content_frame_ms": 2322,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2027-01-19T09:54:53.430Z"
+}

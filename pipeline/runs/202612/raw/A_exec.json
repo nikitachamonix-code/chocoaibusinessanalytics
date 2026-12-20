@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 4765,
+ "stop_reason": "end_turn",
+ "session_id": "1e6759e5-b0ed-40ae-b3e1-e42a42ba40cf",
+ "total_cost_usd": 0.0185383,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3514,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 410,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3514,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 410,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3514,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3514
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 3683,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00037830000000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 410,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 3514,
+   "webSearchRequests": 0,
+   "costUSD": 0.01816,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 3514,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Five of the eight monitored markets need a decision this month because they raised a year-on-year drop alert: Canada at -11.8% for Sep 2026, Australia at -12.6% for Oct 2026, Germany at -10.8%, Switzerland at -12.2% for Oct 2026, and Italy at -10.3%, which is only just past the -10.0 threshold. Against the forecast for that month, Australia came in at -17.2%, Canada at -16.2%, Italy at -14.6%, Switzerland at -14.5% and Germany at -10.5%, so all five landed below their forecast ranges' central values. Denmark is the one positive flag, with a seasonal surprise alert of 27.8 against a threshold of 15.0, imports of US$76.4M and an actual vs forecast of 1.6%. The USA (US$510.5M, -1.8% vs forecast) and the United Kingdom (US$437.3M, -3.8% vs forecast) raised no alerts and remain ranked 1 and 2 among 53 screened markets. Next, check why Canada's unit value is up 30.2% while its imports fell, confirm whether Italy's and Germany's drops persist in the next release, and see whether Denmark's strong month holds.",
+ "ttft_ms": 5001,
+ "type": "result",
+ "duration_ms": 5010,
+ "uuid": "88d45062-d32c-4655-80fd-f8ca7388d19f",
+ "ttft_stream_ms": 2388,
+ "time_to_request_ms": 1142,
+ "first_content_frame_ms": 2388,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2027-01-19T09:54:53.430Z"
+}

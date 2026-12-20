@@ -1,0 +1,60 @@
+iso3,country,reason,detail
+ATG,Antigua and Barbuda,coverage < 80% of settled months,49 of 66 months
+AUT,Austria,coverage < 80% of settled months,12 of 66 months
+BFA,Burkina Faso,coverage < 80% of settled months,48 of 66 months
+BHR,Bahrain,coverage < 80% of settled months,48 of 66 months
+BLR,Belarus,coverage < 80% of settled months,15 of 66 months
+BMU,Bermuda,coverage < 80% of settled months,52 of 66 months
+BRN,Brunei Darussalam,coverage < 80% of settled months,24 of 66 months
+BTN,Bhutan,coverage < 80% of settled months,12 of 66 months
+BWA,Botswana,coverage < 80% of settled months,36 of 66 months
+CHN,China,coverage < 80% of settled months,48 of 66 months
+CIV,Côte d'Ivoire,coverage < 80% of settled months,17 of 66 months
+CMR,Cameroon,coverage < 80% of settled months,24 of 66 months
+COD,Dem. Rep. of the Congo,coverage < 80% of settled months,24 of 66 months
+CPV,Cabo Verde,coverage < 80% of settled months,4 of 66 months
+ECU,Ecuador,coverage < 80% of settled months,28 of 66 months
+FRO,Faroe Isds,coverage < 80% of settled months,18 of 66 months
+JOR,Jordan,coverage < 80% of settled months,12 of 66 months
+KEN,Kenya,coverage < 80% of settled months,36 of 66 months
+KHM,Cambodia,coverage < 80% of settled months,48 of 66 months
+KIR,Kiribati,coverage < 80% of settled months,33 of 66 months
+KWT,Kuwait,coverage < 80% of settled months,48 of 66 months
+LAO,Lao People's Dem. Rep.,coverage < 80% of settled months,24 of 66 months
+LSO,Lesotho,coverage < 80% of settled months,12 of 66 months
+MDG,Madagascar,coverage < 80% of settled months,36 of 66 months
+MNG,Mongolia,coverage < 80% of settled months,12 of 66 months
+MOZ,Mozambique,coverage < 80% of settled months,36 of 66 months
+MSR,Montserrat,coverage < 80% of settled months,48 of 66 months
+MWI,Malawi,coverage < 80% of settled months,26 of 66 months
+NAM,Namibia,coverage < 80% of settled months,49 of 66 months
+NIC,Nicaragua,coverage < 80% of settled months,36 of 66 months
+OMN,Oman,coverage < 80% of settled months,46 of 66 months
+PER,Peru,coverage < 80% of settled months,16 of 66 months
+PSE,State of Palestine,coverage < 80% of settled months,48 of 66 months
+PYF,French Polynesia,coverage < 80% of settled months,48 of 66 months
+QAT,Qatar,coverage < 80% of settled months,36 of 66 months
+RUS,Russian Federation,coverage < 80% of settled months,12 of 66 months
+RWA,Rwanda,coverage < 80% of settled months,24 of 66 months
+SEN,Senegal,coverage < 80% of settled months,33 of 66 months
+SSD,South Sudan,coverage < 80% of settled months,14 of 66 months
+STP,Sao Tome and Principe,coverage < 80% of settled months,38 of 66 months
+SYC,Seychelles,coverage < 80% of settled months,24 of 66 months
+TON,Tonga,coverage < 80% of settled months,27 of 66 months
+TTO,Trinidad and Tobago,coverage < 80% of settled months,48 of 66 months
+TUN,Tunisia,coverage < 80% of settled months,24 of 66 months
+TZA,United Rep. of Tanzania,coverage < 80% of settled months,36 of 66 months
+URY,Uruguay,coverage < 80% of settled months,36 of 66 months
+VCT,Saint Vincent and the Grenadines,coverage < 80% of settled months,14 of 66 months
+VNM,Viet Nam,coverage < 80% of settled months,36 of 66 months
+WSM,Samoa,coverage < 80% of settled months,13 of 66 months
+YEM,Yemen,coverage < 80% of settled months,24 of 66 months
+ZMB,Zambia,coverage < 80% of settled months,36 of 66 months
+ZWE,Zimbabwe,coverage < 80% of settled months,49 of 66 months
+BDI,Burundi,mean annual imports 2023-25 below US$5M (noise floor),"293,463"
+BEN,Benin,mean annual imports 2023-25 below US$5M (noise floor),"1,281,717"
+BLZ,Belize,mean annual imports 2023-25 below US$5M (noise floor),"2,072,147"
+GHA,Ghana,mean annual imports 2023-25 below US$5M (noise floor),"3,945,617"
+GRD,Grenada,mean annual imports 2023-25 below US$5M (noise floor),"1,679,383"
+MMR,Myanmar,mean annual imports 2023-25 below US$5M (noise floor),"3,043,986"
+TGO,Togo,mean annual imports 2023-25 below US$5M (noise floor),"1,418,633"

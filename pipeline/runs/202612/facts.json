@@ -1,0 +1,234 @@
+{
+ "global_": {
+  "markets": 8,
+  "alerts_total": 6,
+  "markets_with_alerts": 6,
+  "leader_month": "Oct 2026",
+  "alert_rules": {
+   "SEASONAL_SURPRISE": 1,
+   "YOY_DROP": 5
+  }
+ },
+ "markets": {
+  "USA": {
+   "country": "USA",
+   "final_rank": 1,
+   "wave": "Wave 1",
+   "latest_month": "Sep 2026",
+   "months_behind_leader": 1,
+   "value_musd": 510.5,
+   "yoy_pct": 1.5,
+   "yoy_3m_pct": -5.6,
+   "mom_pct": 7.1,
+   "usual_mom_pct": 1.4,
+   "seasonal_surprise_points": 5.8,
+   "unit_value_usd_per_kg": 7.56,
+   "unit_value_yoy_pct": -9.8,
+   "forecast": {
+    "forecast_usd": 519650363.04419756,
+    "forecast_p10": 446603918.7696873,
+    "forecast_p90": 612958141.96307,
+    "error_pct": -1.8,
+    "backtest_wape_pct": 8.2,
+    "miss_threshold_pct": 16.3,
+    "outside_p10_p90": false
+   },
+   "max_revision_pct": 0.0,
+   "alerts": []
+  },
+  "GBR": {
+   "country": "United Kingdom",
+   "final_rank": 2,
+   "wave": "Wave 1",
+   "latest_month": "Sep 2026",
+   "months_behind_leader": 1,
+   "value_musd": 437.3,
+   "yoy_pct": -5.2,
+   "yoy_3m_pct": -10.0,
+   "mom_pct": 32.3,
+   "usual_mom_pct": 17.5,
+   "seasonal_surprise_points": 14.7,
+   "unit_value_usd_per_kg": 8.49,
+   "unit_value_yoy_pct": -11.9,
+   "forecast": {
+    "forecast_usd": 454648616.96459293,
+    "forecast_p10": 390739367.15856004,
+    "forecast_p90": 536284762.44708,
+    "error_pct": -3.8,
+    "backtest_wape_pct": 9.5,
+    "miss_threshold_pct": 19.0,
+    "outside_p10_p90": false
+   },
+   "max_revision_pct": 0.0,
+   "alerts": []
+  },
+  "DNK": {
+   "country": "Denmark",
+   "final_rank": 3,
+   "wave": "Wave 1",
+   "latest_month": "Sep 2026",
+   "months_behind_leader": 1,
+   "value_musd": 76.4,
+   "yoy_pct": 12.8,
+   "yoy_3m_pct": 8.9,
+   "mom_pct": 52.5,
+   "usual_mom_pct": 24.7,
+   "seasonal_surprise_points": 27.8,
+   "unit_value_usd_per_kg": 10.08,
+   "unit_value_yoy_pct": -3.8,
+   "forecast": {
+    "forecast_usd": 75241582.30815826,
+    "forecast_p10": 64664989.96825952,
+    "forecast_p90": 88751868.12108023,
+    "error_pct": 1.6,
+    "backtest_wape_pct": 9.3,
+    "miss_threshold_pct": 18.5,
+    "outside_p10_p90": false
+   },
+   "max_revision_pct": 0.0,
+   "alerts": [
+    "SEASONAL_SURPRISE"
+   ]
+  },
+  "CAN": {
+   "country": "Canada",
+   "final_rank": 4,
+   "wave": "Wave 1",
+   "latest_month": "Sep 2026",
+   "months_behind_leader": 1,
+   "value_musd": 173.8,
+   "yoy_pct": -11.8,
+   "yoy_3m_pct": -4.5,
+   "mom_pct": -5.8,
+   "usual_mom_pct": -3.9,
+   "seasonal_surprise_points": -1.8,
+   "unit_value_usd_per_kg": 8.64,
+   "unit_value_yoy_pct": 30.2,
+   "forecast": {
+    "forecast_usd": 207518304.48903972,
+    "forecast_p10": 178347778.79942286,
+    "forecast_p90": 244780035.55654153,
+    "error_pct": -16.2,
+    "backtest_wape_pct": 9.1,
+    "miss_threshold_pct": 18.2,
+    "outside_p10_p90": true
+   },
+   "max_revision_pct": 0.0,
+   "alerts": [
+    "YOY_DROP"
+   ]
+  },
+  "AUS": {
+   "country": "Australia",
+   "final_rank": 5,
+   "wave": "Wave 1",
+   "latest_month": "Oct 2026",
+   "months_behind_leader": 0,
+   "value_musd": 61.1,
+   "yoy_pct": -12.6,
+   "yoy_3m_pct": -3.8,
+   "mom_pct": -10.1,
+   "usual_mom_pct": -2.8,
+   "seasonal_surprise_points": -7.2,
+   "unit_value_usd_per_kg": 9.81,
+   "unit_value_yoy_pct": -10.5,
+   "forecast": {
+    "forecast_usd": 73755584.62520722,
+    "forecast_p10": 58084504.27019319,
+    "forecast_p90": 88939940.45452015,
+    "error_pct": -17.2,
+    "backtest_wape_pct": 10.8,
+    "miss_threshold_pct": 21.6,
+    "outside_p10_p90": false
+   },
+   "max_revision_pct": 0.0,
+   "alerts": [
+    "YOY_DROP"
+   ]
+  },
+  "ITA": {
+   "country": "Italy",
+   "final_rank": 6,
+   "wave": "Wave 2",
+   "latest_month": "Sep 2026",
+   "months_behind_leader": 1,
+   "value_musd": 138.1,
+   "yoy_pct": -10.3,
+   "yoy_3m_pct": 1.5,
+   "mom_pct": 30.2,
+   "usual_mom_pct": 42.0,
+   "seasonal_surprise_points": -11.8,
+   "unit_value_usd_per_kg": 9.31,
+   "unit_value_yoy_pct": -11.2,
+   "forecast": {
+    "forecast_usd": 161642771.35715047,
+    "forecast_p10": 132258750.99163027,
+    "forecast_p90": 196702248.64799306,
+    "error_pct": -14.6,
+    "backtest_wape_pct": 9.7,
+    "miss_threshold_pct": 19.4,
+    "outside_p10_p90": false
+   },
+   "max_revision_pct": 0.0,
+   "alerts": [
+    "YOY_DROP"
+   ]
+  },
+  "DEU": {
+   "country": "Germany",
+   "final_rank": 7,
+   "wave": "Wave 2",
+   "latest_month": "Sep 2026",
+   "months_behind_leader": 1,
+   "value_musd": 418.4,
+   "yoy_pct": -10.8,
+   "yoy_3m_pct": -12.3,
+   "mom_pct": 13.6,
+   "usual_mom_pct": 10.8,
+   "seasonal_surprise_points": 2.9,
+   "unit_value_usd_per_kg": 8.46,
+   "unit_value_yoy_pct": -13.7,
+   "forecast": {
+    "forecast_usd": 467565563.1714503,
+    "forecast_p10": 401840598.30314237,
+    "forecast_p90": 551521059.5996692,
+    "error_pct": -10.5,
+    "backtest_wape_pct": 10.9,
+    "miss_threshold_pct": 21.8,
+    "outside_p10_p90": false
+   },
+   "max_revision_pct": 0.0,
+   "alerts": [
+    "YOY_DROP"
+   ]
+  },
+  "CHE": {
+   "country": "Switzerland",
+   "final_rank": 8,
+   "wave": "Wave 2",
+   "latest_month": "Oct 2026",
+   "months_behind_leader": 0,
+   "value_musd": 45.4,
+   "yoy_pct": -12.2,
+   "yoy_3m_pct": -5.2,
+   "mom_pct": -1.6,
+   "usual_mom_pct": 2.8,
+   "seasonal_surprise_points": -4.4,
+   "unit_value_usd_per_kg": 12.65,
+   "unit_value_yoy_pct": -0.7,
+   "forecast": {
+    "forecast_usd": 53083104.835554846,
+    "forecast_p10": 43705054.736697,
+    "forecast_p90": 62223563.07828713,
+    "error_pct": -14.5,
+    "backtest_wape_pct": 9.5,
+    "miss_threshold_pct": 19.0,
+    "outside_p10_p90": false
+   },
+   "max_revision_pct": 0.0,
+   "alerts": [
+    "YOY_DROP"
+   ]
+  }
+ }
+}

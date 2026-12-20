@@ -1,0 +1,7 @@
+iso3,country,rule,month,value,threshold
+DNK,Denmark,SEASONAL_SURPRISE,Sep 2026,27.8,15.0
+CAN,Canada,YOY_DROP,Sep 2026,-11.8,-10.0
+AUS,Australia,YOY_DROP,Oct 2026,-12.6,-10.0
+ITA,Italy,YOY_DROP,Sep 2026,-10.3,-10.0
+DEU,Germany,YOY_DROP,Sep 2026,-10.8,-10.0
+CHE,Switzerland,YOY_DROP,Oct 2026,-12.2,-10.0

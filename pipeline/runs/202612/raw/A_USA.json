@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 6098,
+ "stop_reason": "end_turn",
+ "session_id": "f06ef61b-566d-425c-b230-ef6740138935",
+ "total_cost_usd": 0.0008064,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1125,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 700,
+  "output_tokens_details": {
+   "thinking_tokens": 495
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1125,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 700,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1125,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1125
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1529,
+   "outputTokens": 857,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1125,
+   "webSearchRequests": 0,
+   "costUSD": 0.0008064,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 633,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1125,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "In Sep 2026, US imports were US$510.5M, up 1.5% on the same month last year and up 7.1% on the previous month, against a usual change of 1.4% for this calendar month, a seasonal surprise of 5.8 percentage points. No alerts were raised, and the actual figure was -1.8% against the forecast of US$519.7M (range US$446.6M to US$613.0M). Next, check the unit value of US$7.56 per kg, which was -9.8% on the same month last year, and the 3-month change of -5.6% against the same 3 months last year, to see whether the monthly rise holds over a longer period.",
+ "ttft_ms": 5091,
+ "type": "result",
+ "duration_ms": 5735,
+ "uuid": "58ff6285-7f9e-4a06-ad25-6a75dad1b5df",
+ "ttft_stream_ms": 3032,
+ "time_to_request_ms": 1395,
+ "first_content_frame_ms": 3032,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2027-01-19T09:54:53.430Z"
+}

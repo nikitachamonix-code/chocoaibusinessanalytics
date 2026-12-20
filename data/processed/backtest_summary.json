@@ -1,0 +1,72 @@
+{
+  "wins": 45,
+  "n_markets": 53,
+  "wilcoxon_p": 9.339555446294727e-07,
+  "best_baseline": "Seasonal naive x drift (3m)",
+  "primary": "Gradient boosting",
+  "wins_2026_vs_sn": 18,
+  "n_2026": 49,
+  "wilcoxon_2026_p": 0.9554723612811458,
+  "best_baseline_by_year": {
+    "2025 targets": "Seasonal naive x drift (3m)",
+    "2026 targets": "Seasonal naive"
+  },
+  "gain_by_year_vs_year_best": {
+    "2025 targets": 0.17838601508899976,
+    "2026 targets": -0.1540687950234063
+  },
+  "use_correction": false,
+  "trailing6": {
+    "wape_raw": 0.10445128989874619,
+    "wape_corrected": 0.11267569628850008,
+    "bias_raw": 0.018697302664001093,
+    "bias_corrected": 0.07382922523021067,
+    "n": 2225,
+    "by_year": {
+      "2025": {
+        "raw": 0.0888816131186708,
+        "corrected": 0.10732206016642427
+      },
+      "2026": {
+        "raw": 0.12789389408212265,
+        "corrected": 0.12073643989444673
+      }
+    }
+  },
+  "expanding_corr": {
+    "wape_raw": 0.10330305152661043,
+    "wape_corrected": 0.12832601050120357
+  },
+  "all_wape": {
+    "Last value": 0.14975134147695102,
+    "Seasonal naive": 0.16182227399103394,
+    "Seasonal naive x drift (12m)": 0.15332697871805195,
+    "Seasonal naive x drift (3m)": 0.12565648474247756,
+    "Ridge": 0.10345784506360335,
+    "Gradient boosting": 0.10969113010843809,
+    "Ridge + GB average": 0.10465825359858147
+  },
+  "gain_all": 0.12705555679644498,
+  "gain_2025": 0.17838601508899976,
+  "gain_2026": 0.041552015553909305,
+  "bias_raw": 0.03204295839384622,
+  "bias_corrected": 0.09968974588163555,
+  "wape_raw_corr_window": 0.10330305152661043,
+  "wape_corrected": 0.12832601050120357,
+  "best5": [
+    "UKR",
+    "SAU",
+    "USA",
+    "SWE",
+    "CAN"
+  ],
+  "worst5": [
+    "KAZ",
+    "TUR",
+    "HKG",
+    "IND",
+    "BRA"
+  ],
+  "n_origins": 17,
+  "n_rows": 2538
+}

@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 6779,
+ "stop_reason": "end_turn",
+ "session_id": "fb1344bb-9d88-4f80-8fe3-fbae330df30a",
+ "total_cost_usd": 0.0009384,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1137,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 964,
+  "output_tokens_details": {
+   "thinking_tokens": 725
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1137,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 964,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1137,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1137
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1540,
+   "outputTokens": 1114,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1137,
+   "webSearchRequests": 0,
+   "costUSD": 0.0009384,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 854,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1137,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Italy's imports in Sep 2026 were US$138.1M, down -10.3% from the same month last year. They rose 30.2% from the previous month, below the usual change of 42.0% for this calendar month, a seasonal surprise of -11.8 percentage points. The YOY_DROP alert matters because the unit value fell -11.2% year on year to US$9.31 per kg and actual imports came in -14.6% below the forecast of US$161.6M (range US$132.3M to US$196.7M), though the 3-month change against the same 3 months last year was 1.5%. Next, check the September figure once the most recent reporter's data is available, since this market is 1 month behind it, and confirm whether the unit value decline holds in later data.",
+ "ttft_ms": 5562,
+ "type": "result",
+ "duration_ms": 6413,
+ "uuid": "d3528ec1-11af-445f-aef0-e49228106551",
+ "ttft_stream_ms": 2626,
+ "time_to_request_ms": 1250,
+ "first_content_frame_ms": 2626,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2027-01-19T09:54:53.430Z"
+}
