@@ -106,6 +106,7 @@ tr.hi td{background:var(--acc-soft)}
 tbody tr{opacity:0;transform:translateX(-60px) rotateX(-30deg);transform-origin:50% 0;transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0)*1ms + 400ms)}
 .active tbody tr{opacity:1;transform:none}
 tbody tr:nth-child(even){transform:translateX(60px) rotateX(-30deg)}
+.active tbody tr,.active tbody tr:nth-child(even){opacity:1;transform:none}
 table.small{font-size:21px} table.small th{font-size:19px;padding:12px 14px} table.small td{padding:11px 14px}
 table.tiny{font-size:20px} table.tiny th{font-size:18px;padding:12px 14px} table.tiny td{padding:11px 14px}
 .acc{color:var(--acc);font-weight:700} .mut{color:var(--muted)}
