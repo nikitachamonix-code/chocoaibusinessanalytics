@@ -10,6 +10,15 @@ HSE University · Business Analytics & AI · final project, 2026–27
 
 **Live dashboard (no install, click and look): https://nikitachamonix-code.github.io/chocoaibusinessanalytics/**  ·  **Live animated deck: https://nikitachamonix-code.github.io/chocoaibusinessanalytics/slides/HS1806_Market_Entry_Final.html**
 
+### Try it yourself, three ways (no experience needed)
+
+1. **Just look (10 seconds).** Click the live dashboard link above. Nothing to install.
+2. **Run it on your computer (about 2 minutes).**
+   1. On this page click the green **Code** button, then **Download ZIP**, and unzip it.
+   2. Open a terminal *in that folder*. Mac: open the Terminal app, type `cd ` (with a space), drag the unzipped folder into the Terminal window and press Enter. Windows: open the folder in File Explorer, click the address bar, type `cmd` and press Enter.
+   3. Type `python3 demo.py` and press Enter (Windows: `py demo.py`). It needs Python 3.10 or newer (python.org). It sets itself up, runs the pipeline on the saved data with no keys, and opens the dashboard in your browser (about 30 seconds the first time).
+3. **No Python? Still no problem.** In the unzipped folder, double-click `pipeline/runs/202612/dashboard.html`. It is the saved real run (with AI-written text) and opens in any browser.
+
 | I want to… | Open |
 |---|---|
 | See the presentation | [`slides/HS1806_Market_Entry_Final.pdf`](slides/HS1806_Market_Entry_Final.pdf), or the animated [`.html`](slides/HS1806_Market_Entry_Final.html) in a browser (press `N` for speaker notes) |
