@@ -21,8 +21,12 @@ G = pd.read_csv(P / "forecast_growth.csv", index_col=0)
 E = pd.read_csv(P / "market_errors.csv", index_col=0)
 
 # %%
-W_FINAL = {"size": .25, "growth": .10, "forecast_growth": .15, "headroom": .12, "predictability": .05,
-           "forecast_reliability": .13, "purchasing_power": .10, "macro_risk": .10}
+# Like-for-like integration: each Part-2 concept keeps its weight. Only growth (20) and predictability (15) depend on how imports move over time,
+# so only those two are split 50/50 between past data and forecast data: growth = 10 historical + 10 forecast; predictability = 7.5 volatility + 7.5 forecast reliability.
+# Size, headroom, purchasing power and macro risk are not affected by a 3-month forecast and keep their Part-2 weights (30, 15, 10, 10).
+W_PRELIM = {"size": .30, "growth": .20, "headroom": .15, "predictability": .15, "purchasing_power": .10, "macro_risk": .10}
+W_FINAL = {"size": .30, "growth": .10, "forecast_growth": .10, "headroom": .15, "predictability": .075,
+           "forecast_reliability": .075, "purchasing_power": .10, "macro_risk": .10}
 assert abs(sum(W_FINAL.values()) - 1) < 1e-9
 D = S[["country", "size", "growth", "headroom", "predictability", "purchasing_power", "macro_risk", "producer_discount", "score", "rank", "hub_flag", "exp_imp_ratio"]].copy()
 D = D.rename(columns={"score": "prelim_score", "rank": "prelim_rank"})
@@ -39,9 +43,9 @@ D["forecast_growth"] = D.forecast_growth.fillna(50.0)
 crit = list(W_FINAL)
 D["final_raw"] = sum(W_FINAL[k] * D[k] for k in crit)
 D["final_score"] = D.final_raw * (1 - D.producer_discount)
-base_w = {k: v for k, v in W_FINAL.items() if not k.startswith("forecast")}
-tot = sum(base_w.values())
-D["nofc_score"] = sum(base_w[k] / tot * D[k] for k in base_w) * (1 - D.producer_discount)
+base_w = W_PRELIM                                 # "without forecast" = the Part-2 weights on the same markets (equals the preliminary score)
+D["nofc_score"] = sum(base_w[k] * D[k] for k in base_w) * (1 - D.producer_discount)
+assert (D.nofc_score - D.prelim_score).abs().max() < 1e-9
 D["final_rank"] = D.final_score.rank(ascending=False, method="min").astype(int)
 D["nofc_rank"] = D.nofc_score.rank(ascending=False, method="min").astype(int)
 D["rank_change_vs_prelim"] = D.prelim_rank - D.final_rank
@@ -66,7 +70,7 @@ alts = {"base": W_FINAL,
         "size_heavy": dict(zip(crit, [.40, .08, .10, .10, .05, .10, .07, .10])),
         "forecast_heavy": dict(zip(crit, [.15, .05, .30, .08, .05, .22, .05, .10])),
         "risk_averse": dict(zip(crit, [.20, .05, .10, .08, .12, .20, .05, .20])),
-        "no_forecast": {k: (0 if k.startswith("forecast") else base_w[k] / tot) for k in crit}}
+        "no_forecast": {k: (0 if k.startswith("forecast") else base_w[k]) for k in crit}}
 AR = pd.DataFrame({n: pd.Series((pm * np.array(list(w.values()))).sum(axis=1) * disc, index=D.index).rank(ascending=False, method="min") for n, w in alts.items()})
 corr = AR.corr(method="spearman")["base"].drop("base").round(3).to_dict()
 R = R.join(AR.add_prefix("rank_"))

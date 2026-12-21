@@ -1,28 +1,28 @@
 {
   "weights": {
-    "size": 0.25,
+    "size": 0.3,
     "growth": 0.1,
-    "forecast_growth": 0.15,
-    "headroom": 0.12,
-    "predictability": 0.05,
-    "forecast_reliability": 0.13,
+    "forecast_growth": 0.1,
+    "headroom": 0.15,
+    "predictability": 0.075,
+    "forecast_reliability": 0.075,
     "purchasing_power": 0.1,
     "macro_risk": 0.1
   },
   "rank_corr_vs_base": {
-    "equal": 0.976,
-    "size_heavy": 0.966,
-    "forecast_heavy": 0.862,
-    "risk_averse": 0.936,
-    "no_forecast": 0.886
+    "equal": 0.953,
+    "size_heavy": 0.984,
+    "forecast_heavy": 0.763,
+    "risk_averse": 0.914,
+    "no_forecast": 0.94
   },
   "n_draws": 5000,
   "seed": 42,
   "base_weights_nofc": {
-    "size": 0.25,
-    "growth": 0.1,
-    "headroom": 0.12,
-    "predictability": 0.05,
+    "size": 0.3,
+    "growth": 0.2,
+    "headroom": 0.15,
+    "predictability": 0.15,
     "purchasing_power": 0.1,
     "macro_risk": 0.1
   }

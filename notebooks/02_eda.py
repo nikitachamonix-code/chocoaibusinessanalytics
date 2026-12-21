@@ -152,7 +152,69 @@ add("H1", "Richer countries import more HS 1806 per person", "Spearman and log-l
     "Income is a strong predictor of demand per person; residuals from this line define headroom (under-penetrated markets).")
 FIT = dict(a=lr.intercept, b=lr.slope)
 
-# H2
+# %% [markdown]
+# ### The three headline hypotheses
+# Chosen for strategic relevance to "which market should we enter?": H1 demand per person vs income (gives headroom), H2 does past growth persist (tests the growth criterion), H3 do tariffs and logistics hold imports back (entry barriers). Earlier tests are kept below as supporting analyses S1 to S4.
+
+# %%
+# H2: growth persistence (growth known at end-2023 vs the growth that followed)
+gA = (val[2023] / val[2021]) ** 0.5 - 1
+gB = (val[2025] / val[2023]) ** 0.5 - 1
+dp = pd.concat([gA, gB], axis=1, keys=["A", "B"]).replace([np.inf, -np.inf], np.nan).dropna()
+rho_g, p_g = stats.spearmanr(dp.A, dp.B)
+screen = M.index[M.imports_2023_25_usd >= 100e6]          # the money screen (1% share worth >= US$1M)
+ds = dp[dp.index.isin(screen)]
+rho_s, p_s = stats.spearmanr(ds.A, ds.B)
+vA, vB = (vol[2023] / vol[2021]) ** 0.5 - 1, (vol[2025] / vol[2023]) ** 0.5 - 1
+dv = pd.concat([vA, vB], axis=1, keys=["A", "B"]).replace([np.inf, -np.inf], np.nan).dropna()
+rho_v, p_v = stats.spearmanr(dv.A, dv.B)
+top = dp.A.rank(ascending=False) <= 20
+hit = int((dp.B.rank(ascending=False)[top.index[top]] <= len(dp) / 2).sum())
+fig, ax = plt.subplots(figsize=(7, 5))
+ax.scatter(dp.A * 100, dp.B * 100, s=28, color=GREY, alpha=.8)
+ax.axhline(0, color=LIGHT, lw=1); ax.axvline(0, color=LIGHT, lw=1)
+ax.set_xlabel("Growth 2021 to 2023, % a year"); ax.set_ylabel("Growth 2023 to 2025, % a year")
+ax.set_title(f"H2: past growth does not predict later growth (rho {rho_g:.2f}, n={len(dp)})", fontsize=12, loc="left")
+for i in ["USA", "DNK", "AUS", "CAN", "GBR"]:
+    if i in dp.index: ax.annotate(i, (dp.A[i] * 100, dp.B[i] * 100), fontsize=9, xytext=(3, 3), textcoords="offset points")
+fig.tight_layout(); fig.savefig(FIG / "H2_growth_persistence.png"); plt.close(fig)
+add("H2", "Markets that grew faster in the past keep growing faster", "Spearman, annual growth 2021-23 vs 2023-25 (value); also the 53 markets passing the money screen, and volume", len(dp),
+    f"rho={rho_g:.2f} (all), {rho_s:.2f} (money screen, n={len(ds)}), {rho_v:.2f} (volume, n={len(dv)}); {hit} of the top 20 growers stay in the top half (10 expected by chance)", p_g,
+    "supported" if p_g < .05 and rho_g > 0 else "not supported",
+    "Past growth is a weak guide to future growth, so growth rank must not drive entry; read the growth criterion cautiously and rely on size, steadiness and headroom, and on the stress test of weights.")
+
+# %%
+# H3: tariffs and logistics (entry barriers), controlling for income
+tar = fp.groupby("iso3").mean_tariff_pct.mean(); lpm = fp.groupby("iso3").logistics_index.mean()
+X3 = M[["gdp_pc_usd", "imp_per_capita_usd"]].join(tar.rename("tariff")).join(lpm.rename("lpi")).dropna()
+X3 = X3[X3.imp_per_capita_usd > 0]
+y3 = np.log(X3.imp_per_capita_usd)
+A3 = np.column_stack([np.ones(len(X3)), np.log(X3.gdp_pc_usd), X3.tariff, X3.lpi])
+b3 = np.linalg.lstsq(A3, y3, rcond=None)[0]; e3 = y3 - A3 @ b3
+s2 = e3 @ e3 / (len(X3) - 4); se3 = np.sqrt(np.diag(s2 * np.linalg.inv(A3.T @ A3)))
+pv3 = 2 * (1 - stats.t.cdf(abs(b3 / se3), len(X3) - 4))
+r2_full = 1 - e3 @ e3 / ((y3 - y3.mean()) @ (y3 - y3.mean()))
+lr0 = stats.linregress(np.log(X3.gdp_pc_usd), y3); r2_inc = lr0.rvalue ** 2
+res0 = y3 - (lr0.intercept + lr0.slope * np.log(X3.gdp_pc_usd))
+rho_lpi_inc = stats.spearmanr(X3.lpi, X3.gdp_pc_usd)[0]
+fig, axs = plt.subplots(1, 2, figsize=(10, 4.4))
+for ax, col, lab in [(axs[0], "tariff", "Mean tariff, % (all goods)"), (axs[1], "lpi", "Logistics index (higher = better)")]:
+    ax.scatter(X3[col], res0, s=26, color=GREY, alpha=.8); ax.axhline(0, color=LIGHT, lw=1)
+    ln = stats.linregress(X3[col], res0); xs_ = np.linspace(X3[col].min(), X3[col].max(), 50); ax.plot(xs_, ln.intercept + ln.slope * xs_, color=ACC, lw=2)
+    ax.set_xlabel(lab); ax.set_ylabel("Imports per person vs income trend (log)")
+axs[0].set_title(f"Tariff: {b3[2]:+.2f} per point (p<0.001)", fontsize=11, loc="left")
+axs[1].set_title(f"Logistics: {b3[3]:+.2f}, wrong sign, tied to income", fontsize=11, loc="left")
+fig.tight_layout(); fig.savefig(FIG / "H3_tariff_logistics.png"); plt.close(fig)
+add("H3", "Higher tariffs and weaker logistics hold imports back at the same income", "OLS, log imports per person on log GDP per person, mean tariff and logistics index (World Bank, averaged over the window)", len(X3),
+    f"tariff {b3[2]:+.3f} per point (p={pv3[2]:.4f}), i.e. {(np.exp(b3[2]) - 1) * 100:.0f}% imports per person per extra point; logistics {b3[3]:+.2f} (p={pv3[3]:.4f}, wrong sign; rho with income {rho_lpi_inc:.2f}); R2 {r2_inc:.2f} -> {r2_full:.2f}", float(pv3[2]),
+    "partly supported: tariffs yes, logistics not",
+    "Tariffs are a real entry barrier: at the same income, each extra point of average tariff goes with about a fifth fewer imports per person. Penalise or check high-tariff markets. The logistics index overlaps with income and is not interpreted.")
+
+# %% [markdown]
+# ### Supporting analyses (earlier tests, kept as evidence for the score criteria)
+
+# %%
+# S1 (supporting analysis; was H2)
 d = M.dropna(subset=["value_cagr", "imports_2023_25_usd"])
 d2 = M.dropna(subset=["volume_cagr", "imports_2023_25_usd"])
 rv, pv = stats.spearmanr(np.log(d.imports_2023_25_usd), d.value_cagr)
@@ -163,29 +225,29 @@ for ax, dd, col, r, ttl in [(axs[0], d, "value_cagr", rv, "Value"), (axs[1], d2,
     ax.axhline(0, color=LIGHT); ax.set_xscale("log")
     ax.set_title(f"{ttl} growth 2021-25 per year, rho {r:.2f}", fontsize=11, loc="left")
     ax.set_xlabel("Market size, US$M (log)"); ax.set_ylabel("% per year")
-fig.suptitle("H2: do smaller markets grow faster?", x=0.01, ha="left", fontsize=12)
-fig.tight_layout(); fig.savefig(FIG / "H2_size_vs_growth.png"); plt.close(fig)
-add("H2", "Smaller markets grow faster (value and volume)", "Spearman, log size vs CAGR 2021-25, value and volume separately",
+fig.suptitle("S1: do smaller markets grow faster?", x=0.01, ha="left", fontsize=12)
+fig.tight_layout(); fig.savefig(FIG / "S1_size_vs_growth.png"); plt.close(fig)
+add("S1", "Smaller markets grow faster (value and volume)", "Spearman, log size vs CAGR 2021-25, value and volume separately",
     f"{len(d)} value / {len(d2)} volume", f"value rho={rv:.2f}; volume rho={rq:.2f}", min(pv, pq),
     f"value p={pv:.3f}, volume p={pq:.3f}: " + ("small markets grow faster" if rv < 0 and pv < .05 else "no evidence small markets grow faster"),
     "Size does not buy slower growth; growth must be scored separately from size. Value and volume can differ because of price inflation.")
 
-# H3
+# S2 (supporting analysis; was H3)
 q = M.dropna(subset=["q4_share"])
 w = stats.wilcoxon(q.q4_share - 0.25, alternative="greater")
 fig, ax = plt.subplots(figsize=(7, 4.6))
 ax.hist(q.q4_share * 100, bins=18, color=GREY)
 ax.axvline(25, color=ACC, lw=2); ax.text(25.3, ax.get_ylim()[1] * .9, "25% = flat year", color=ACC)
 ax.set_xlabel("Oct-Dec share of annual imports, % (mean 2021-25)"); ax.set_ylabel("Countries")
-ax.set_title(f"H3: Q4 carries more than a quarter (median {q.q4_share.median()*100:.1f}%)", fontsize=12, loc="left")
-fig.tight_layout(); fig.savefig(FIG / "H3_q4_share.png"); plt.close(fig)
+ax.set_title(f"S2: Q4 carries more than a quarter (median {q.q4_share.median()*100:.1f}%)", fontsize=12, loc="left")
+fig.tight_layout(); fig.savefig(FIG / "S2_q4_share.png"); plt.close(fig)
 share_above = (q.q4_share > .25).mean()
-add("H3", "Q4 (Oct-Dec) carries more than 25% of annual imports", "Wilcoxon signed-rank (one-sided) on per-country Q4 share minus 25%", len(q),
+add("S2", "Q4 (Oct-Dec) carries more than 25% of annual imports", "Wilcoxon signed-rank (one-sided) on per-country Q4 share minus 25%", len(q),
     f"median Q4 share={q.q4_share.median()*100:.1f}%; {share_above*100:.0f}% of countries above 25%", w.pvalue,
     "supported" if w.pvalue < .05 else "not supported",
     "Seasonal peak is the holiday season: stock and launch for Q3, and judge a market on twelve months, never on autumn alone.")
 
-# H4
+# S3 (supporting analysis; was H4)
 v = M.dropna(subset=["volatility", "imports_2023_25_usd"])
 rs, ps = stats.spearmanr(np.log(v.imports_2023_25_usd), v.volatility)
 u = M.dropna(subset=["value_cagr", "volume_cagr", "unit_value_cagr"])
@@ -202,16 +264,16 @@ axs[1].scatter(u.unit_value_cagr * 100, u.value_cagr * 100, s=26, color=GREY, al
 axs[1].scatter(u.volume_cagr * 100, u.value_cagr * 100, s=26, color=ACC, alpha=.6, label=f"vs volume, rho {r_vq:.2f}")
 axs[1].set_xlabel("Driver growth, % per year"); axs[1].set_ylabel("Value growth, % per year"); axs[1].legend(frameon=False, fontsize=9)
 axs[1].set_title("Value growth: price or volume?", fontsize=11, loc="left")
-fig.tight_layout(); fig.savefig(FIG / "H4_stability_and_price.png"); plt.close(fig)
-add("H4a", "Bigger markets are more stable", "Spearman, log size vs volatility (residual st.dev. of log monthly imports after month effects and trend)", len(v),
+fig.tight_layout(); fig.savefig(FIG / "S3_stability_and_price.png"); plt.close(fig)
+add("S3a", "Bigger markets are more stable", "Spearman, log size vs volatility (residual st.dev. of log monthly imports after month effects and trend)", len(v),
     f"rho={rs:.2f}", ps, "supported" if ps < .05 and rs < 0 else "not supported",
     "Large markets give predictable volume, so they are easier to plan and forecast; small ones need wider safety margins.")
-add("H4b", "Value growth is price-driven (unit value), not volume-driven", "Paired Wilcoxon (unit-value CAGR > volume CAGR per country) plus Spearman of value CAGR against each driver", len(u),
+add("S3b", "Value growth is price-driven (unit value), not volume-driven", "Paired Wilcoxon (unit-value CAGR > volume CAGR per country) plus Spearman of value CAGR against each driver", len(u),
     f"median value {med_v*100:+.1f}% = unit value {med_uv*100:+.1f}% and volume {med_vq*100:+.1f}% pa; unit value up in {(u.unit_value_cagr>0).mean()*100:.0f}% of countries; pooled unit value {agg_uv*100:+.1f}% pa; across countries value growth tracks volume (rho {r_vq:.2f}) more than price (rho {r_uv:.2f})", wil.pvalue,
     "price-driven on average (typical country); differences between countries come from volume" if wil.pvalue < .05 else "not price-driven",
     "US$ growth of the typical market is mostly price, so it overstates extra boxes sold; but the fast growers are the ones adding real volume, so check volume before sizing capacity.")
 
-# H5 (four tests, Holm adjusted)
+# S4 (supporting analysis; was H5; four tests, Holm adjusted)
 d = M.dropna(subset=["inflation_mean", "fx_depreciation_pa", "value_cagr", "volatility"])
 tests = []
 for lab, x, y in [("inflation vs value growth", "inflation_mean", "value_cagr"), ("inflation vs volatility", "inflation_mean", "volatility"),
@@ -228,9 +290,9 @@ axs[0].set_title(f"Inflation vs growth, rho {tests[0][1]:.2f} (p {tests[0][2]:.3
 axs[1].scatter(d.fx_depreciation_pa * 100, d.volatility * 100, s=26, color=GREY, alpha=.8)
 axs[1].set_xlabel("Currency depreciation vs USD, % pa"); axs[1].set_ylabel("Volatility, %")
 axs[1].set_title(f"Weak currency vs volatility, rho {tests[3][1]:.2f} (p {tests[3][2]:.3f})", fontsize=11, loc="left")
-fig.tight_layout(); fig.savefig(FIG / "H5_macro.png"); plt.close(fig)
+fig.tight_layout(); fig.savefig(FIG / "S4_macro.png"); plt.close(fig)
 for i, (lab, r, p) in enumerate(tests):
-    add(f"H5{'abcd'[i]}", f"Macro stress: {lab}", "Spearman; Holm correction across the 4 H5 tests", len(d), f"rho={r:.2f}; Holm-adjusted p={holm[i]:.3f}", p,
+    add(f"S4{'abcd'[i]}", f"Macro stress: {lab}", "Spearman; Holm correction across the 4 S4 tests", len(d), f"rho={r:.2f}; Holm-adjusted p={holm[i]:.3f}", p,
         ("significant after correction" if holm[i] < .05 else "not significant after correction"),
         "Treat macro variables as risk flags and score inputs, not as growth predictors; do not oversell p values near 0.05.")
 HT = pd.DataFrame(H); HT.to_csv(P / "hypothesis_results.csv", index=False)

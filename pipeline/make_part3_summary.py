@@ -81,15 +81,15 @@ a("## Integration: the forecast changes the decision\n")
 a("Two criteria come from the forecast: **forecast growth** (percentile of Sep-Nov growth) and **forecast reliability** (percentile of the market's back-test WAPE). A market with no current forecast scores 0 on both.\n")
 a("| Criterion | Weight |\n|---|---|")
 for k, v in ds["weights"].items():
-    a(f"| {k.replace('_',' ')} | {v*100:.0f}% |")
-a("\nThe forecast criteria carry 28% (growth 15%, reliability 13%); historical growth drops from 20% to 10% and predictability from 15% to 5%, because the forecast now measures both better.\n")
-a("| Market | Preliminary rank | Without forecast | **Final rank** | Forecast growth | Back-test WAPE | Wave |\n|---|---|---|---|---|---|---|")
+    a(f"| {k.replace('_',' ')} | {v*100:g}% |")
+a("\n**Like-for-like integration.** Each Part-2 concept keeps its weight. Only growth (20%) and predictability (15%) depend on how imports move over time, so only those two are split in half between past and forecast data: growth = 10% historical + 10% forecast growth; predictability = 7.5% volatility + 7.5% forecast reliability. Size, room to grow, purchasing power and macro risk (30/15/10/10) are not affected by a three-month forecast and keep their Part-2 weights. The forecast criteria carry 17.5% in total.\n")
+a("| Market | Preliminary rank | **Final rank** | Forecast growth | Back-test WAPE | Wave |\n|---|---|---|---|---|---|")
 for i, r in D.head(12).iterrows():
-    a(f"| {r.country} | {int(r.prelim_rank)} | {int(r.nofc_rank)} | **{int(r.final_rank)}** | {pc(r.fcst_growth)} | {pc(r.model_wape)} | {r.wave} |")
+    a(f"| {r.country} | {int(r.prelim_rank)} | **{int(r.final_rank)}** | {pc(r.fcst_growth)} | {pc(r.model_wape)} | {r.wave} |")
 mv = D.assign(d=D.prelim_rank - D.final_rank)
 a("\nBiggest moves vs preliminary: up: " + ", ".join(f"{r.country} {int(r.prelim_rank)} to {int(r.final_rank)}" for _, r in mv.nlargest(3, "d").iterrows())
   + "; down: " + ", ".join(f"{r.country} {int(r.prelim_rank)} to {int(r.final_rank)}" for _, r in mv.nsmallest(4, "d").iterrows()) + ".")
-a("'Without forecast' uses the final weights with the two forecast criteria removed and renormalised, on the same eligible markets; it shows what the forecast alone changed.\n")
+a("Because the weights keep the Part-2 concepts, the move from the preliminary to the final rank is the effect of the forecast data (the `nofc_*` columns in `decision_before_after.csv` are the preliminary weights on the same markets and equal the preliminary rank).\n")
 
 a("## Robustness of the final ranking\n")
 a("Rank correlation of the base ranking with other weight sets: " + ", ".join(f"{k} {v:.2f}" for k, v in ds["rank_corr_vs_base"].items()) + ". 5,000 random weightings (Dirichlet, seed 42):\n")
@@ -101,7 +101,7 @@ a("Rule (thresholds are my judgement, not tuned to the outcome): **Wave 1** = in
 for w in ("Wave 1", "Wave 2"):
     m = D[D.wave == w]
     a(f"- **{w}:** " + ", ".join(f"{r.country} (#{int(r.final_rank)})" for _, r in m.iterrows()) + ".")
-a("- **Hold (no current data):** " + ", ".join(D[D.wave.str.startswith('Hold (no')].country) + " (France is the notable one: it falls from rank " + str(int(D.loc['FRA', 'prelim_rank'])) + " to " + str(int(D.loc['FRA', 'final_rank'])) + " because it stopped reporting in Dec 2025; without the forecast criteria it ranks " + str(int(D.loc['FRA', 'nofc_rank'])) + ". If France resumes reporting it should be re-scored).\n")
+a("- **Hold (no current data):** " + ", ".join(D[D.wave.str.startswith('Hold (no')].country) + " (France is the notable one: it falls from rank " + str(int(D.loc['FRA', 'prelim_rank'])) + " to " + str(int(D.loc['FRA', 'final_rank'])) + " because it stopped reporting in Dec 2025, so it scores 0 on the two forecast criteria; on the criteria we do have it is a strong market. If France resumes reporting it should be re-scored).\n")
 a("What would change the answer: US tariffs and entry costs (not modelled); the forecast bias (a 12% lower level turns most forecast growth negative, though ranks are unchanged because the adjustment is uniform); "
   "a re-weighting towards size alone (the USA stays first); France resuming reports.\n")
 a("## Limits\n")

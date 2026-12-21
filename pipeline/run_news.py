@@ -148,6 +148,11 @@ def main():
     rh = out / "report.html"; h = rh.read_text().split(MARK)[0]
     rh.write_text(h + MARK + f"<h2>Country risk and tariff news (last {args.days} days)</h2>" + html_rows +
                   f"<p class=n>{sum(len(r['events']) for r in results.values())} events kept, {len(dropped)} dropped by the source check. Web content is untrusted.</p>")
+    try:                                             # refresh the interactive dashboard so it includes the news panel
+        from make_dashboard import make_dashboard
+        make_dashboard(out)
+    except Exception as e:
+        print("dashboard skipped:", e)
     cl = HERE / "runs" / "cost_log.csv"
     with open(cl, "a", newline="") as f:
         w = csv.writer(f)

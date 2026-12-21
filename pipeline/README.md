@@ -1,10 +1,11 @@
 # pipeline/
 
-**The one file to run is `run_pipeline.py`** (see the front-page README). The rest are either its helpers or the scripts that built the data and the written results.
+**To see it working, run `python3 demo.py` from the repository root** (one command, about 30 seconds, no keys; it opens the dashboard). The pipeline itself is `run_pipeline.py` (see the front-page README). The rest are either its helpers or the scripts that built the data and the written results.
 
 | File | What it does |
 |---|---|
 | `run_pipeline.py` | The monthly monitor: trigger, data refresh, processing and alert rules, LLM brief, number guard, report |
+| `make_dashboard.py` | Builds the interactive `dashboard.html` of a run (called automatically at the end of each run; or `python pipeline/make_dashboard.py pipeline/runs/202612`) |
 | `config.json` | Alert thresholds, model names, shortlist rule, list prices used for the cost figures |
 | `run_news.py` | Optional second LLM task: country-risk and tariff news, with a check that every source was really retrieved |
 | `test_rules.py` | 21 tests of the six alert rules and both guards, on synthetic data |

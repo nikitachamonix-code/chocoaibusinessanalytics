@@ -13,9 +13,11 @@ A monthly monitor for the shortlisted markets (Wave 1 and Wave 2: USA, GBR, DNK,
 | 3 Processing | Month-on-month, year-on-year, seasonal surprise, forecast-range check, unit value, six alert rules from one config file | 6 alerts across 6 of 8 markets |
 | 4 LLM | Commentary per market and an executive summary, through `claude -p --output-format json` | 10 calls, two variants compared (below) |
 | 5 Guard | Every number in the LLM text must appear in the computed facts; a failing sentence is replaced by a template sentence and logged | 61 sentences checked, 0 replaced |
-| 6 Output | HTML report, markdown copy, alerts CSV, run log with tokens and cost | `report.html`, `report.md`, `alerts.csv`, `run_log.json`, `cost_log.csv` |
+| 6 Output | Interactive dashboard, HTML report, markdown copy, alerts CSV, run log with tokens and cost | `dashboard.html`, `report.html`, `report.md`, `alerts.csv`, `run_log.json`, `cost_log.csv` |
 
 Alert rules (`config.json`): YOY_DROP below -10%, YOY_SURGE above +20%, SEASONAL_SURPRISE (month-on-month 15 points off the usual for that calendar month), FORECAST_MISS (outside 2x the market's back-test WAPE), STALE (2 or more months behind the latest reporter), REVISION (5% or more).
+
+**Note on rank numbers.** The 20 Dec brief quotes final ranks from the first version of the final score (for example Germany 7th). The final weights were afterwards revised to the like-for-like version in `notebooks/04_decision.py` (Germany is now 6th, Canada 3rd, Denmark 4th). The eight monitored markets and the waves are the same under both versions, so the alerts, forecasts and costs are unaffected. Runs made from now on quote the revised ranks.
 
 ## Alerts found in the real run
 

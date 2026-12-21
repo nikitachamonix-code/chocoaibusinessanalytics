@@ -67,14 +67,14 @@ Full table for all markets: `data/processed/forecast_table.csv` (monthly, with p
 |---|---|---|---|---|---|
 | USA | 1,598 | 1,323-1,864 | 1,546 | 3.3% | -7.9% |
 | United Kingdom | 1,377 | 1,142-1,607 | 1,388 | -0.8% | -11.5% |
-| Denmark | 207 | 172-242 | 183 | 13.0% | 0.7% |
 | Canada | 618 | 512-721 | 579 | 6.8% | -4.8% |
+| Denmark | 207 | 172-242 | 183 | 13.0% | 0.7% |
 | Australia | 212 | 168-255 | 201 | 5.4% | -6.0% |
-| Italy | 431 | 341-519 | 407 | 5.8% | -5.7% |
 | Germany | 1,414 | 1,172-1,650 | 1,417 | -0.2% | -11.1% |
+| Italy | 431 | 341-519 | 407 | 5.8% | -5.7% |
 | Switzerland | 144 | 119-168 | 141 | 2.2% | -8.9% |
 | Mexico | 133 | 105-160 | 125 | 6.7% | -4.9% |
-| Israel | 75 | 58-94 | 63 | 19.1% | 6.2% |
+| Netherlands | 690 | 572-805 | 686 | 0.5% | -10.4% |
 
 Stale markets without a current forecast: FRA, KOR, MAR, SAU, SGP, THA, UKR, ZAF (no report in Jun-Aug 2026).
 
@@ -86,57 +86,57 @@ Two criteria come from the forecast: **forecast growth** (percentile of Sep-Nov 
 
 | Criterion | Weight |
 |---|---|
-| size | 25% |
+| size | 30% |
 | growth | 10% |
-| forecast growth | 15% |
-| headroom | 12% |
-| predictability | 5% |
-| forecast reliability | 13% |
+| forecast growth | 10% |
+| headroom | 15% |
+| predictability | 7.5% |
+| forecast reliability | 7.5% |
 | purchasing power | 10% |
 | macro risk | 10% |
 
-The forecast criteria carry 28% (growth 15%, reliability 13%); historical growth drops from 20% to 10% and predictability from 15% to 5%, because the forecast now measures both better.
+**Like-for-like integration.** Each Part-2 concept keeps its weight. Only growth (20%) and predictability (15%) depend on how imports move over time, so only those two are split in half between past and forecast data: growth = 10% historical + 10% forecast growth; predictability = 7.5% volatility + 7.5% forecast reliability. Size, room to grow, purchasing power and macro risk (30/15/10/10) are not affected by a three-month forecast and keep their Part-2 weights. The forecast criteria carry 17.5% in total.
 
-| Market | Preliminary rank | Without forecast | **Final rank** | Forecast growth | Back-test WAPE | Wave |
-|---|---|---|---|---|---|---|
-| USA | 1 | 1 | **1** | 3.3% | 8.2% | Wave 1 |
-| United Kingdom | 2 | 2 | **2** | -0.8% | 9.5% | Wave 1 |
-| Denmark | 6 | 9 | **3** | 13.0% | 9.3% | Wave 1 |
-| Canada | 4 | 6 | **4** | 6.8% | 9.1% | Wave 1 |
-| Australia | 8 | 5 | **5** | 5.4% | 10.8% | Wave 1 |
-| Italy | 18 | 11 | **6** | 5.8% | 9.7% | Wave 2 |
-| Germany | 3 | 7 | **7** | -0.2% | 10.9% | Wave 2 |
-| Switzerland | 19 | 14 | **8** | 2.2% | 9.5% | Wave 2 |
-| Mexico | 13 | 18 | **9** | 6.7% | 11.8% | Hold |
-| Israel | 28 | 22 | **10** | 19.1% | 14.5% | Hold |
-| Czechia | 12 | 19 | **11** | 0.3% | 10.0% | Hold |
-| Portugal | 9 | 13 | **12** | 0.3% | 12.9% | Hold |
+| Market | Preliminary rank | **Final rank** | Forecast growth | Back-test WAPE | Wave |
+|---|---|---|---|---|---|
+| USA | 1 | **1** | 3.3% | 8.2% | Wave 1 |
+| United Kingdom | 2 | **2** | -0.8% | 9.5% | Wave 1 |
+| Canada | 4 | **3** | 6.8% | 9.1% | Wave 1 |
+| Denmark | 6 | **4** | 13.0% | 9.3% | Wave 1 |
+| Australia | 8 | **5** | 5.4% | 10.8% | Wave 1 |
+| Germany | 3 | **6** | -0.2% | 10.9% | Wave 2 |
+| Italy | 18 | **7** | 5.8% | 9.7% | Wave 2 |
+| Switzerland | 19 | **8** | 2.2% | 9.5% | Wave 2 |
+| Mexico | 13 | **9** | 6.7% | 11.8% | Hold |
+| Netherlands | 14 | **10** | 0.5% | 10.9% | Hold |
+| Czechia | 12 | **11** | 0.3% | 10.0% | Hold |
+| Japan | 10 | **12** | -5.1% | 17.6% | Hold |
 
-Biggest moves vs preliminary: up: Israel 28 to 10, Bosnia Herzegovina 52 to 34, Italy 18 to 6; down: France 5 to 22, Thailand 29 to 46, Rep. of Korea 20 to 32, Japan 10 to 20.
-'Without forecast' uses the final weights with the two forecast criteria removed and renormalised, on the same eligible markets; it shows what the forecast alone changed.
+Biggest moves vs preliminary: up: Israel 28 to 14, Italy 18 to 7, Switzerland 19 to 8; down: France 5 to 18, Thailand 29 to 38, Spain 7 to 15, Georgia 38 to 46.
+Because the weights keep the Part-2 concepts, the move from the preliminary to the final rank is the effect of the forecast data (the `nofc_*` columns in `decision_before_after.csv` are the preliminary weights on the same markets and equal the preliminary rank).
 
 ## Robustness of the final ranking
 
-Rank correlation of the base ranking with other weight sets: equal 0.98, size_heavy 0.97, forecast_heavy 0.86, risk_averse 0.94, no_forecast 0.89. 5,000 random weightings (Dirichlet, seed 42):
+Rank correlation of the base ranking with other weight sets: equal 0.95, size_heavy 0.98, forecast_heavy 0.76, risk_averse 0.91, no_forecast 0.94. 5,000 random weightings (Dirichlet, seed 42):
 
 | Market | Top 3 | Top 5 | Final rank |
 |---|---|---|---|
 | USA | 100% | 100% | 1 |
-| Denmark | 74% | 87% | 3 |
-| Canada | 24% | 76% | 4 |
+| Denmark | 74% | 87% | 4 |
+| Canada | 24% | 76% | 3 |
 | United Kingdom | 53% | 75% | 2 |
 | Australia | 23% | 61% | 5 |
 | Switzerland | 2% | 20% | 8 |
-| Israel | 6% | 15% | 10 |
-| Norway | 5% | 14% | 15 |
+| Israel | 6% | 15% | 14 |
+| Norway | 5% | 14% | 19 |
 
 ## Recommendation and wave plan
 
 Rule (thresholds are my judgement, not tuned to the outcome): **Wave 1** = in the top 5 in at least half of the random weightings and with a current forecast; **Wave 2** = final top 8 or in the top 5 in at least 20% of draws; no current data = hold.
 
-- **Wave 1:** USA (#1), United Kingdom (#2), Denmark (#3), Canada (#4), Australia (#5).
-- **Wave 2:** Italy (#6), Germany (#7), Switzerland (#8).
-- **Hold (no current data):** Saudi Arabia, France, Rep. of Korea, Singapore, Thailand, Morocco, South Africa, Ukraine (France is the notable one: it falls from rank 5 to 22 because it stopped reporting in Dec 2025; without the forecast criteria it ranks 4. If France resumes reporting it should be re-scored).
+- **Wave 1:** USA (#1), United Kingdom (#2), Canada (#3), Denmark (#4), Australia (#5).
+- **Wave 2:** Germany (#6), Italy (#7), Switzerland (#8).
+- **Hold (no current data):** Saudi Arabia, France, Rep. of Korea, Singapore, Thailand, Morocco, South Africa, Ukraine (France is the notable one: it falls from rank 5 to 18 because it stopped reporting in Dec 2025, so it scores 0 on the two forecast criteria; on the criteria we do have it is a strong market. If France resumes reporting it should be re-scored).
 
 What would change the answer: US tariffs and entry costs (not modelled); the forecast bias (a 12% lower level turns most forecast growth negative, though ranks are unchanged because the adjustment is uniform); a re-weighting towards size alone (the USA stays first); France resuming reports.
 

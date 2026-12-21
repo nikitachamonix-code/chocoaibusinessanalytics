@@ -21,17 +21,19 @@ L = []; a = L.append
 a("# Part 2: EDA, hypotheses, preliminary shortlist\n")
 a("Window Jan 2021 to Aug 2026 (forecast origin 202608), 81 countries. Annual figures use complete years 2021-2025. "
   "All numbers come from `data/processed/` (`country_metrics.csv`, `hypothesis_results.csv`, `scores_prelim.csv`, `robustness_prelim.csv`) via `notebooks/02_eda.py`.\n")
-a("## Hypotheses\n")
+a("## Hypotheses\n\nThree headline hypotheses, chosen for their relevance to the entry decision: **H1** demand per person vs income (gives headroom), **H2** does past growth persist (tests the growth criterion), **H3** do tariffs and logistics hold imports back (entry barriers). The earlier tests are kept as supporting analyses **S1 to S4**.\n")
 a("| # | Statement | Test | n | Result | p | Business meaning |\n|---|---|---|---|---|---|---|")
 for _, r in H.iterrows():
     a(f"| {r.id} | {r.statement} | {r.method} | {r.n} | {r.stat}: **{r.result}** | {fmt_p(r.p)} | {r.business_meaning} |")
-a("\nCharts: `slides/figures/H1_income_vs_percapita.png`, `H2_size_vs_growth.png`, `H3_q4_share.png`, `H4_stability_and_price.png`, `H5_macro.png`, and `seasonality_unit_value.png` for the deck.\n")
+a("\nCharts: `slides/figures/H1_income_vs_percapita.png`, `H2_growth_persistence.png`, `H3_tariff_logistics.png`; supporting: `S1_size_vs_growth.png`, `S2_q4_share.png`, `S3_stability_and_price.png`, `S4_macro.png`, and `seasonality_unit_value.png` for the deck.\n")
 a("Notes on interpretation:\n")
-a("- **H2:** value and volume disagree. In value, bigger markets grew a little faster (a positive rho, the opposite of the hypothesis); in volume there is no relation. "
+a("- **H2 (headline):** past growth does not predict later growth: rho about 0 across 80 markets (0.18 among the 52 that pass the money screen, 0.12 in volume, none significant), and only 7 of the top 20 growers stay in the top half. Growth is a weak signal; it is 20% of the preliminary score and the ranking is stress-tested with 5,000 random weightings. The forecast uses short-term momentum over three months, a different horizon from multi-year growth ranks.")
+a("- **H3 (headline):** tariffs are a real entry barrier. At the same income, each extra point of average tariff goes with about 22% fewer imports per person (p below 0.001; adding tariff and logistics lifts R2 from 0.62 to 0.79, n=76; same sign in the 52 money-screen markets and without the highest-tariff countries). The logistics index has the opposite sign (higher index, fewer imports) and overlaps strongly with income (rho 0.81), so it is not interpreted. Caveat: the tariff is an average over all goods, not a chocolate rate, and the result is an association, not proof of cause.")
+a("- **S1 (was H2):** value and volume disagree. In value, bigger markets grew a little faster (a positive rho, the opposite of the hypothesis); in volume there is no relation. "
   "Unit value rose in almost every country, so value growth mixes price and volume, and the volume result is the better guide to real demand growth.")
-a("- **H4b:** the typical country's value growth is price (median unit value +%s vs volume +%s per year), yet the markets that grow fastest in value are the ones adding volume." % (
+a("- **S3b (was H4b):** the typical country's value growth is price (median unit value +%s vs volume +%s per year), yet the markets that grow fastest in value are the ones adding volume." % (
     f"{M.unit_value_cagr.median()*100:.1f}%", f"{M.volume_cagr.median()*100:.1f}%"))
-a("- **H5:** four tests, so a Holm correction is applied. Only inflation vs value growth survives, and weakly; "
+a("- **S4 (was H5):** four tests, so a Holm correction is applied. Only inflation vs value growth survives, and weakly; "
   "inflation inflates nominal US$ growth, so this is not evidence of real demand. The other three are not significant.")
 a(f"- **Seasonality:** pooled across {se['n_countries']} countries with complete data, October is the peak (index {se['oct_index']:.2f}); "
   f"unit value rose from US${se['uv_2021']:.2f}/kg (2021) to US${se['uv_2025']:.2f}/kg (2025).\n")

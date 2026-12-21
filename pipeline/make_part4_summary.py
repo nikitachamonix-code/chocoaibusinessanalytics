@@ -62,8 +62,9 @@ a(f"| 2 Data | Re-pull the last 16 months from Comtrade for the {d['markets']} m
 a("| 3 Processing | Month-on-month, year-on-year, seasonal surprise, forecast-range check, unit value, six alert rules from one config file | " + f"{facts['global_']['alerts_total']} alerts across {facts['global_']['markets_with_alerts']} of {facts['global_']['markets']} markets |")
 a(f"| 4 LLM | Commentary per market and an executive summary, through `claude -p --output-format json` | {tot['calls']} calls, two variants compared (below) |")
 a("| 5 Guard | Every number in the LLM text must appear in the computed facts; a failing sentence is replaced by a template sentence and logged | " + f"{sum(v['sentences'] for v in log['variant_comparison'])} sentences checked, {sum(v['failed'] for v in log['variant_comparison'])} replaced |")
-a("| 6 Output | HTML report, markdown copy, alerts CSV, run log with tokens and cost | `report.html`, `report.md`, `alerts.csv`, `run_log.json`, `cost_log.csv` |\n")
+a("| 6 Output | Interactive dashboard, HTML report, markdown copy, alerts CSV, run log with tokens and cost | `dashboard.html`, `report.html`, `report.md`, `alerts.csv`, `run_log.json`, `cost_log.csv` |\n")
 a("Alert rules (`config.json`): YOY_DROP below -10%, YOY_SURGE above +20%, SEASONAL_SURPRISE (month-on-month 15 points off the usual for that calendar month), FORECAST_MISS (outside 2x the market's back-test WAPE), STALE (2 or more months behind the latest reporter), REVISION (5% or more).\n")
+a("**Note on rank numbers.** The 20 Dec brief quotes final ranks from the first version of the final score (for example Germany 7th). The final weights were afterwards revised to the like-for-like version in `notebooks/04_decision.py` (Germany is now 6th, Canada 3rd, Denmark 4th). The eight monitored markets and the waves are the same under both versions, so the alerts, forecasts and costs are unaffected. Runs made from now on quote the revised ranks.\n")
 
 a("## Alerts found in the real run\n")
 a(alerts.to_markdown(index=False))

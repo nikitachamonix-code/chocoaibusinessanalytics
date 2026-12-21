@@ -331,6 +331,11 @@ table{{border-collapse:collapse;width:100%}}td,th{{border-bottom:1px solid #e5e7
 <h2>Markets</h2><table><tr><th>Market</th><th>Latest month</th><th>US$M</th><th>YoY</th><th>MoM</th><th>US$/kg</th><th>Alerts</th></tr>{rows}</table><h2>Commentary</h2>{cards}
 <p class=n>Every number in the commentary was checked against the computed facts; failing sentences were replaced by a template (see run_log.json).</p>"""
     (out / "report.html").write_text(page)
+    try:                                             # interactive dashboard next to the report (self-contained, opens in any browser)
+        from make_dashboard import make_dashboard
+        print("dashboard:", make_dashboard(out))
+    except Exception as e:                           # never let the dashboard break a run
+        print("dashboard skipped:", e)
 
 
 def main():
