@@ -8,6 +8,8 @@ HSE University · Business Analytics & AI · final project, 2026–27
 
 ## Start here
 
+**Live dashboard (no install, click and look): https://nikitachamonix-code.github.io/chocoaibusinessanalytics/**  ·  **Live animated deck: https://nikitachamonix-code.github.io/chocoaibusinessanalytics/slides/HS1806_Market_Entry_Final.html**
+
 | I want to… | Open |
 |---|---|
 | See the presentation | [`slides/HS1806_Market_Entry_Final.pdf`](slides/HS1806_Market_Entry_Final.pdf), or the animated [`.html`](slides/HS1806_Market_Entry_Final.html) in a browser (press `N` for speaker notes) |
