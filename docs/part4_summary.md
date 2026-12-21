@@ -178,6 +178,7 @@ Assumptions (mine, change them): reading and updating Comtrade data, recomputing
 
 ## Limits and next steps
 
+- **Running it again later.** A live run (`--manual`) re-pulls the last 16 months up to the month before today (`refresh.last_period` is `auto` in `config.json`), so a run in March 2027 would pull data to February 2027 and raise alerts on the newer months. The offline demo (`--no-refresh`) always replays the saved data and gives the same result each time. The forecast table is fixed at the Aug 2026 origin (Sep to Nov 2026), so the FORECAST_MISS rule only applies to those months; to keep it alive, re-run `notebooks/03_forecast` and `04_decision` each quarter. The shortlist and ranks are fixed in the same way. The monthly scheduler is built but not switched on.
 - The guard checks numbers, not logic or sign; add a second-pass checker or a human skim.
 - Year-on-year unit value is fragile when the base month has a bad weight (Canada, Sep 2025); a rule on 3-month unit value would be steadier.
 - Tariffs and entry costs are still not in the model. The news task reads about them but cannot quantify them; no tariff change on chocolate was found for the USA, Canada or Australia, which proves little.

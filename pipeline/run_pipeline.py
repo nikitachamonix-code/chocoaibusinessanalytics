@@ -47,6 +47,8 @@ def refresh(markets, log):
         for r in json.load(open(f))["data"]:
             codes[r["reporterISO"]] = r["reporterCode"]
     last = CFG["refresh"]["last_period"]
+    if last in (None, "auto"):                       # default: the month before the current one, so a run in 3 months pulls 3 months of new data
+        t = dt.date.today(); last = (t.year * 100 + t.month - 1) if t.month > 1 else ((t.year - 1) * 100 + 12)
     allp = list(period_range(202101, last))
     pers = allp[-CFG["refresh"]["months"]:]
     key = load_key()

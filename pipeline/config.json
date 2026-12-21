@@ -10,7 +10,7 @@
   },
   "refresh": {
     "months": 16,
-    "last_period": 202611,
+    "last_period": "auto",
     "max_periods_per_call": 12
   },
   "alerts": {

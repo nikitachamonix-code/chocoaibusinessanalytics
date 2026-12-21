@@ -17,6 +17,7 @@ HSE University · Business Analytics & AI · final project, 2026–27
    1. On this page click the green **Code** button, then **Download ZIP**, and unzip it.
    2. Open a terminal *in that folder*. Mac: open the Terminal app, type `cd ` (with a space), drag the unzipped folder into the Terminal window and press Enter. Windows: open the folder in File Explorer, click the address bar, type `cmd` and press Enter.
    3. Type `python3 demo.py` and press Enter (Windows: `py demo.py`). It needs Python 3.10 or newer (python.org). It sets itself up, runs the pipeline on the saved data with no keys, and opens the dashboard in your browser (about 30 seconds the first time).
+   *Want live data instead of the saved data?* Get a free key at comtradeplus.un.org (Subscriptions), then run `COMTRADE_API_KEY=your_key python3 demo.py --live` (Windows PowerShell: `$env:COMTRADE_API_KEY='your_key'; py demo.py --live`). It re-pulls the latest months from the UN, with template text and no AI call.
 3. **No Python? Still no problem.** In the unzipped folder, double-click `pipeline/runs/202612/dashboard.html`. It is the saved real run (with AI-written text) and opens in any browser.
 
 | I want to… | Open |
@@ -53,16 +54,44 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 It writes `pipeline/runs/demo/` with `dashboard.html` (interactive: click a market, hover the chart, filter the alerts), `report.html`, `report.md`, `alerts.csv`, `facts.json` and `run_log.json`. For comparison, `pipeline/runs/202612/` is the real run with live data and real LLM calls (tokens and cost are in its `run_log.json`).
 
-**Full run.** Live Comtrade refresh plus real LLM calls:
+### Full live run, step by step (live UN data and real AI calls)
 
-1. A free Comtrade key from https://comtradeplus.un.org, saved as `COMTRADE_API_KEY=...` in the environment or in `~/.config/hs1806/.env`.
-2. The Claude Code CLI installed and logged in (set `CLAUDE_BIN` to its path if `claude` is not on your PATH).
+This is what produced `pipeline/runs/202612/`. It needs two accounts of your own, which is why the demo and the live dashboard exist for everyone else.
 
+| You need | How |
+|---|---|
+| Python 3.10+ and the packages | `python3 demo.py` once, or the `venv` + `pip install -r requirements.txt` line above |
+| A free UN Comtrade key | Register at https://comtradeplus.un.org, open *Subscriptions* and create a free key. About 5 minutes |
+| Claude Code, installed and signed in | Install it from https://docs.claude.com/en/docs/claude-code/overview, then run `claude` once in a terminal and sign in. Needs a Claude plan or API credit; set `CLAUDE_BIN` if the command is not on your PATH |
+
+**1. Give the pipeline your Comtrade key** (it is never stored in the repo):
+- Mac / Linux: `export COMTRADE_API_KEY=your_key`
+- Windows PowerShell: `$env:COMTRADE_API_KEY='your_key'`
+- or put one line, `COMTRADE_API_KEY=your_key`, in the file `~/.config/hs1806/.env`
+
+**2. Check that Claude answers:** `claude -p "say ok"` should print a short reply. If it says *Not logged in*, run `claude` and sign in first.
+
+**3. Run it.** Always give the run a name of your own, otherwise the default folder is the current month, `202612`, which is the saved real run, and it would be overwritten:
 ```bash
-.venv/bin/python pipeline/run_pipeline.py --manual     # the monthly monitor
-.venv/bin/python pipeline/run_news.py                  # optional: country-risk and tariff news scan
+.venv/bin/python pipeline/run_pipeline.py --manual --run-month mytest
+```
+(Windows: `.venv\Scripts\python pipeline\run_pipeline.py --manual --run-month mytest`.) It re-pulls the latest months from UN Comtrade (2 API calls), raises the alerts, has the AI write the brief, checks every number, and takes a few minutes. The cost is about 5 US cents, because it compares two AI designs and keeps the cheaper one. To run only the chosen design (about 2.5 cents) add `--variants A_per_market_haiku_plus_sonnet_summary`.
+
+**4. Look at the result.** The last lines print the folder. Open `pipeline/runs/mytest/dashboard.html` in a browser, and `report.md` for the text. `run_log.json` has every call's tokens and cost; the raw AI answers are in `raw/`.
+
+**5. Optional extras**
+```bash
+.venv/bin/python pipeline/run_news.py --run mytest     # country-risk and tariff news scan, about 35 US cents (web searches are billed)
 .venv/bin/python pipeline/test_rules.py                # 21 tests of the alert rules and guards
 ```
+
+**If something goes wrong**
+- *`COMTRADE_API_KEY not set`*: step 1 was skipped, or the terminal was closed. Set the key again in the same terminal.
+- *`Not logged in`* or an empty AI answer: run `claude` and sign in, then repeat step 3.
+- *`429` or "rate limit"* from Comtrade: the script waits and retries by itself; just let it finish.
+- No Claude account? Use `python3 demo.py --live` (live UN data, template text, no AI) or `python3 demo.py` (saved data).
+
+A live run today will find the same months as the saved run (the UN data ends in November 2026); the AI wording and the token counts will differ slightly. Runs made later pull the newer months (`refresh.last_period` is `auto` in `config.json`).
 
 Alert thresholds, models and the shortlist rule are in `pipeline/config.json`. Scheduling: the monthly trigger is a macOS LaunchAgent (`pipeline/install_launchd.sh`), **not switched on**; plain cron cannot read the CLI login, which we tested.
 
